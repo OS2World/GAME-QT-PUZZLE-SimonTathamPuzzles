@@ -119,6 +119,7 @@ typedef struct grid {
   A(HATS,hats) \
   A(SPECTRES,spectres) \
   A(OCTAGONAL2,octagonal2) \
+  A(ALTAIR,altair) \
   /* end of list */
 
 #define ENUM(upper,lower) GRID_ ## upper,
