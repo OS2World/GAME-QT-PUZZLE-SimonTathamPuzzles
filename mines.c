@@ -125,6 +125,7 @@ static const int xlight = -12, ylight = -5;
     A("Hats", HATS, HATS, 1.2)                                  \
     A("Penrose Kite/Dart", PENROSE_P2, PENROSE_P2, 0.8)         \
     A("Spectres", SPECTRES, SPECTRES, 1.2)                      \
+    A("Altair", ALTAIR, ALTAIR, 1)                              \
     /* end of list */
 
 #define GRID_NAME(title,gtype,mtype,scale) title,
@@ -1447,6 +1448,8 @@ static const char *validate_params(const game_params *params, bool full)
             return "Width and height must both be larger than 5 for this grid";
 
         break;
+    case MINES_GRID_ALTAIR:
+        break; /* Altair's repeating cell is big, so even 1x1 is safe */
     }
 
     /*
