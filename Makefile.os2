@@ -1,0 +1,19 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc, gcc-c++, make and qt6-qtbase-devel).
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+COMMON = -O2 -Zomf -march=i686 -mstackrealign -DCOMBINED -I. -Ios2
+CFLAGS = $(COMMON)
+CXXFLAGS = $(EXTRAINC) -std=c++17 $(COMMON) -DQT_NO_IPV6 -DQT_NO_DEBUG -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore
+LDFLAGS = -Zomf -Zstack 0x4000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx -lm
+OBJS = os2/qtfront.obj printing.obj combi.obj divvy.obj draw-poly.obj drawing.obj dsf.obj findloop.obj grid.obj latin.obj laydomino.obj loopgen.obj malloc.obj matching.obj midend.obj misc.obj penrose.obj penrose-legacy.obj random.obj sort.obj tdq.obj tree234.obj version.obj hat.obj spectre.obj list.obj blackbox.obj bridges.obj cube.obj dominosa.obj fifteen.obj filling.obj flip.obj flood.obj galaxies.obj guess.obj inertia.obj keen.obj lightup.obj loopy.obj magnets.obj map.obj mines.obj mosaic.obj net.obj netslide.obj nullgame.obj pattern.obj pearl.obj pegs.obj range.obj rect.obj samegame.obj signpost.obj singles.obj sixteen.obj slant.obj solo.obj tents.obj towers.obj tracks.obj twiddle.obj undead.obj unequal.obj unruly.obj untangle.obj
+
+puzzles.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+%.obj: %.c puzzles.h os2/generated-games.h
+	gcc $(CFLAGS) -c -o $@ $<
+
+os2/qtfront.obj: os2/qtfront.cpp os2/os2keys.h os2/gameinfo.h puzzles.h
+	g++ $(CXXFLAGS) -c -o $@ $<
